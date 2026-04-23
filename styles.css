@@ -1,0 +1,539 @@
+:root {
+    --bg: #0a0e17;
+    --card: #111827;
+    --card2: #1a2236;
+    --accent: #00d4aa;
+    --accent2: #00b4d8;
+    --red: #ff4757;
+    --orange: #ffa502;
+    --green: #2ed573;
+    --text: #e2e8f0;
+    --dim: #64748b;
+    --border: #1e293b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 10px;
+    overflow-x: hidden;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.container {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 32px;
+}
+
+.results {
+    min-width: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 1500px) {
+    .container { grid-template-columns: 1fr; }
+}
+
+/* Controls */
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.panel h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--dim);
+    margin-bottom: 4px;
+}
+
+.input-group label .val {
+    color: var(--text);
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+.input-group input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+}
+
+.input-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+}
+
+.section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--dim);
+    margin: 20px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-card.main {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(46,213,115,0.1), rgba(0,180,216,0.1));
+    border-color: rgba(46,213,115,0.3);
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--dim);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+}
+
+.stat-value.green { color: var(--green); }
+.stat-value.red { color: var(--red); }
+.stat-value.blue { color: var(--accent2); }
+
+/* Probability Meter */
+.prob-meter {
+    margin-bottom: 20px;
+}
+
+.prob-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+}
+
+.bar-bg {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.prob-overall {
+    margin-top: 4px;
+    margin-bottom: 2px;
+    font-size: 0.75rem;
+}
+
+.prob-overall .val {
+    color: var(--accent2);
+    font-weight: 600;
+}
+
+/* Chart */
+.chart-box {
+    margin-bottom: 20px;
+    height: 300px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    position: relative;
+    overflow: visible;
+    max-width: 100%;
+}
+
+.chart-box canvas {
+    display: block;
+}
+
+/* Table */
+.table-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--card2);
+    color: var(--dim);
+    position: sticky;
+    top: 0;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:hover {
+    background: rgba(0, 212, 170, 0.1);
+}
+
+.win { color: var(--green); }
+.loss { color: var(--red); }
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal h2 {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.modal-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.modal-stat {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.modal-stat .stat-label {
+    font-size: 0.65rem;
+}
+
+.modal-stat .stat-value {
+    font-size: 1.1rem;
+}
+
+.equity-chart {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    min-height: 220px;
+    overflow: hidden;
+}
+
+.equity-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.grid-lines line {
+    stroke-opacity: 0.3;
+}
+
+.stage-detail {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.stage-detail h3 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stage-detail h3.pass { color: var(--green); }
+.stage-detail h3.fail { color: var(--red); }
+
+.stage-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.stage-stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.trade-log {
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.trade-log-entry {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.trade-log-entry.win { color: var(--green); }
+.trade-log-entry.loss { color: var(--red); }
+
+/* Stage Stats Table */
+.stage-stats-table {
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.stage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.stage-table th {
+    background: var(--card2);
+    color: var(--accent);
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+.stage-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Courier New', monospace;
+}
+
+.stage-table tbody tr:hover {
+    background: rgba(0, 212, 170, 0.05);
+}
+
+.stage-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Stage Trade History */
+.stage-trade-history {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.trade-history-summary {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: var(--bg);
+    border-radius: 6px;
+}
+
+.trade-history-summary span.win {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.trade-history-summary span.loss {
+    color: var(--red);
+    font-weight: 600;
+}
+
+.trade-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    max-height: 300px;
+    overflow-y: auto;
+    display: block;
+}
+
+.trade-history-table thead {
+    display: table;
+    width: 100%;
+}
+
+.trade-history-table tbody {
+    display: table;
+    width: 100%;
+}
+
+.trade-row {
+    transition: background 0.2s;
+}
+
+.trade-row:hover {
+    background: rgba(0, 212, 170, 0.08);
+}
+
+.trade-row.win td {
+    color: var(--green);
+}
+
+.trade-row.loss td {
+    color: var(--red);
+}
+
+.trade-history-table th {
+    background: var(--card2);
+    color: var(--accent);
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 2px solid var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+}
+
+.trade-history-table td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Courier New', monospace;
+}
+
+.no-trades {
+    color: var(--dim);
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+.trade-note {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--dim);
+    margin-top: 6px;
+    font-style: italic;
+}
