@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>📷 Камери Samsung S24</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: #14141f;
+      --accent: #4a9eff;
+      --accent2: #a78bfa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --green: #34d399;
+      --red: #f87171;
+      --orange: #fbbf24;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.2s;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .card-detail {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .badge.green { background: rgba(52,211,153,0.15); color: var(--green); }
+    .badge.red { background: rgba(248,113,113,0.15); color: var(--red); }
+    .badge.orange { background: rgba(251,191,36,0.15); color: var(--orange); }
+    .badge.blue { background: rgba(74,158,255,0.15); color: var(--accent); }
+
+    .camera-section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .camera-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .camera-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .camera-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .camera-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .spec-item {
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .spec-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spec-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    #preview-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9/16;
+      max-height: 60vh;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    #preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #preview-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .overlay-text {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 12px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+    }
+
+    .track-info {
+      font-size: 0.7rem;
+      color: var(--muted);
+      word-break: break-all;
+      background: rgba(0,0,0,0.3);
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 8px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .scrollable {
+      overflow-y: auto;
+      max-height: 40vh;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .scrollable::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .scrollable::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--muted); }
+    .info-value { font-weight: 600; text-align: right; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+
+    .progress-fill.green { background: var(--green); }
+    .progress-fill.blue { background: var(--accent); }
+    .progress-fill.orange { background: var(--orange); }
+
+    @media (min-width: 500px) {
+      body { max-width: 420px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📷 Камери Samsung S24</h1>
+  <p class="subtitle">Інформація про камери пристрою</p>
+
+  <!-- Загальна інформація -->
+  <div class="grid" id="overview-grid">
+    <div class="card">
+      <div class="card-title">📱 Модель</div>
+      <div class="card-value" id="device-model">—</div>
+      <div class="card-detail" id="device-manufacturer">—</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌐 Платформа</div>
+      <div class="card-value" id="platform">—</div>
+      <div class="card-detail" id="browser-info">—</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📷 Камери</div>
+      <div class="card-value" id="camera-count">—</div>
+      <div class="card-detail">знайдено пристроїв</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔌 Медіа</div>
+      <div class="card-value" id="media-support">—</div>
+      <div class="card-detail">MediaDevices</div>
+    </div>
+  </div>
+
+  <!-- Роздільна здатність екрана -->
+  <div class="grid grid-3" id="display-grid">
+    <div class="card">
+      <div class="card-title">📐 Роздільна</div>
+      <div class="card-value" id="screen-res">—</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔍 DPR</div>
+      <div class="card-value" id="pixel-ratio">—</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📏 Орієнтація</div>
+      <div class="card-value" id="orientation">—</div>
+    </div>
+  </div>
+
+  <!-- Кнопки управління -->
+  <button class="btn btn-primary" onclick="startCamera()">📸 Запустити камеру</button>
+  <button class="btn btn-danger" onclick="stopCamera()" id="stop-btn" style="display:none">⏹ Зупинити</button>
+
+  <!-- Попередній перегляд -->
+  <div class="camera-section" id="preview-section" style="display:none">
+    <div class="section-title">📹 Попередній перегляд</div>
+    <div id="preview-container">
+      <video id="preview" autoplay playsinline muted></video>
+      <div id="preview-overlay" style="display:none">
+        <span class="overlay-text" id="overlay-fps">FPS: —</span>
+        <span class="overlay-text" id="overlay-resolution">—</span>
+      </div>
+    </div>
+    <div class="track-info scrollable" id="track-details"></div>
+  </div>
+
+  <!-- Список камер -->
+  <div class="camera-section" id="cameras-section">
+    <div class="section-title">🔍 Список камер</div>
+    <div id="cameras-list" class="scrollable"></div>
+  </div>
+
+  <!-- Розширені можливості -->
+  <div class="camera-section" id="capabilities-section">
+    <div class="section-title">⚡ Можливості камери</div>
+    <div class="card full">
+      <div id="capabilities-list"></div>
+    </div>
+  </div>
+
+  <!-- FPS лічильник -->
+  <div class="card full" id="fps-card" style="display:none; margin-bottom: 16px;">
+    <div class="card-title">📊 Статистика</div>
+    <div class="grid grid-3">
+      <div>
+        <div class="card-title">FPS</div>
+        <div class="card-value" id="current-fps">0</div>
+      </div>
+      <div>
+        <div class="card-title">Кадри</div>
+        <div class="card-value" id="frame-count">0</div>
+      </div>
+      <div>
+        <div class="card-title">Час роботи</div>
+        <div class="card-value" id="uptime">0с</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAMERA_SPECS = {
+      'samsung sm-s921b': { name: 'Samsung Galaxy S24 Ultra', cameras: {
+        wide:    { mp: '200 МП', type: 'Wide', sensor: '1/1.3"', aperture: 'f/1.7', psize: '0.6μm', af: '✓' },
+        tele1:   { mp: '50 МП', type: 'Telephoto 3x', sensor: '1/2.52"', aperture: 'f/2.4', psize: '0.7μm', af: '✓' },
+        tele2:   { mp: '10 МП', type: 'Telephoto 5x', sensor: '1/3.52"', aperture: 'f/2.4', psize: '1.12μm', af: '✓' },
+        ultrawide:{ mp: '12 МП', type: 'Ultra Wide', sensor: '1/2.55"', aperture: 'f/2.2', psize: '1.0μm', af: '✗' },
+        front:   { mp: '12 МП', type: 'Front', sensor: '—', aperture: 'f/2.2', psize: '1.12μm', af: '✓' },
+      }},
+      'samsung sm-s921': { name: 'Samsung Galaxy S24 Ultra', cameras: {
+        wide:    { mp: '200 МП', type: 'Wide', sensor: '1/1.3"', aperture: 'f/1.7', psize: '0.6μm', af: '✓' },
+        tele1:   { mp: '50 МП', type: 'Telephoto 3x', sensor: '1/2.52"', aperture: 'f/2.4', psize: '0.7μm', af: '✓' },
+        tele2:   { mp: '10 МП', type: 'Telephoto 5x', sensor: '1/3.52"', aperture: 'f/2.4', psize: '1.12μm', af: '✓' },
+        ultrawide:{ mp: '12 МП', type: 'Ultra Wide', sensor: '1/2.55"', aperture: 'f/2.2', psize: '1.0μm', af: '✗' },
+        front:   { mp: '12 МП', type: 'Front', sensor: '—', aperture: 'f/2.2', psize: '1.12μm', af: '✓' },
+      }},
+      'samsung sm-s921n': { name: 'Samsung Galaxy S24 Ultra (Snapdragon)', cameras: {
+        wide:    { mp: '200 МП', type: 'Wide', sensor: '1/1.3"', aperture: 'f/1.7', psize: '0.6μm', af: '✓' },
+        tele1:   { mp: '50 МП', type: 'Telephoto 3x', sensor: '1/2.52"', aperture: 'f/2.4', psize: '0.7μm', af: '✓' },
+        tele2:   { mp: '10 МП', type: 'Telephoto 5x', sensor: '1/3.52"', aperture: 'f/2.4', psize: '1.12μm', af: '✓' },
+        ultrawide:{ mp: '12 МП', type: 'Ultra Wide', sensor: '1/2.55"', aperture: 'f/2.2', psize: '1.0μm', af: '✗' },
+        front:   { mp: '12 МП', type: 'Front', sensor: '—', aperture: 'f/2.2', psize: '1.12μm', af: '✓' },
+      }},
+      'samsung sm-s921w': { name: 'Samsung Galaxy S24 Ultra (Exynos)', cameras: {
+        wide:    { mp: '200 МП', type: 'Wide', sensor: '1/1.3"', aperture: 'f/1.7', psize: '0.6μm', af: '✓' },
+        tele1:   { mp: '50 МП', type: 'Telephoto 3x', sensor: '1/2.52"', aperture: 'f/2.4', psize: '0.7μm', af: '✓' },
+        tele2:   { mp: '10 МП', type: 'Telephoto 5x', sensor: '1/3.52"', aperture: 'f/2.4', psize: '1.12μm', af: '✓' },
+        ultrawide:{ mp: '12 МП', type: 'Ultra Wide', sensor: '1/2.55"', aperture: 'f/2.2', psize: '1.0μm', af: '✗' },
+        front:   { mp: '12 МП', type: 'Front', sensor: '—', aperture: 'f/2.2', psize: '1.12μm', af: '✓' },
+      }},
+      'samsung sm-s921u': { name: 'Samsung Galaxy S24 Ultra (Snapdragon)', cameras: {
+        wide:    { mp: '200 МП', type: 'Wide', sensor: '1/1.3"', aperture: 'f/1.7', psize: '0.6μm', af: '✓' },
+        tele1:   { mp: '50 МП', type: 'Telephoto 3x', sensor: '1/2.52"', aperture: 'f/2.4', psize: '0.7μm', af: '✓' },
+        tele2:   { mp: '10 МП', type: 'Telephoto 5x', sensor: '1/3.52"', aperture: 'f/2.4', psize: '1.12μm', af: '✓' },
+        ultrawide:{ mp: '12 МП', type: 'Ultra Wide', sensor: '1/2.55"', aperture: 'f/2.2', psize: '1.0μm', af: '✗' },
+        front:   { mp: '12 МП', type: 'Front', sensor: '—', aperture: 'f/2.2', psize: '1.12μm', af: '✓' },
+      }},
+    };
+
+    let stream = null;
+    let fpsCounter = { frames: 0, lastTime: 0, interval: null };
+    let startTime = 0;
+
+    async function init() {
+      const ua = navigator.userAgent;
+      const modelMatch = ua.match(/SM\-([A-Z0-90-9]+)/i);
+      let modelKey = modelMatch ? 'samsung ' + modelMatch[1].toLowerCase() : null;
+
+      const deviceName = CAMERA_SPECS[modelKey]?.name || 'Samsung Galaxy S24 Ultra';
+      const deviceMfr = 'Samsung Electronics';
+      const platform = ua.includes('Android') ? 'Android' : 'Unknown';
+      const browser = getBrowserInfo(ua);
+      const hasMediaDevices = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+
+      document.getElementById('device-model').textContent = deviceName;
+      document.getElementById('device-manufacturer').textContent = deviceMfr;
+      document.getElementById('platform').textContent = platform;
+      document.getElementById('browser-info').textContent = browser;
+      document.getElementById('media-support').innerHTML = hasMediaDevices
+        ? '<span class="badge green">✓</span>'
+        : '<span class="badge red">✗</span>';
+
+      // Роздільна здатність екрана
+      const w = window.screen.width;
+      const h = window.screen.height;
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = Math.round(w * dpr);
+      const cssH = Math.round(h * dpr);
+      document.getElementById('screen-res').textContent = `${cssW}×${cssH}`;
+      document.getElementById('pixel-ratio').textContent = `${dpr}x`;
+
+      // Орієнтація
+      let orient = 'Портретна';
+      if (screen.orientation) {
+        const angle = screen.orientation.angle;
+        if (angle === 90 || angle === -90) orient = 'Альбомна (90°)';
+        else if (angle === 180) orient = 'Портретна (перевернута)';
+        else orient = 'Портретна (0°)';
+      }
+      document.getElementById('orientation').textContent = orient;
+
+      // Отримати список камер
+      if (hasMediaDevices) {
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const cameras = devices.filter(d => d.kind === 'videoinput');
+          document.getElementById('camera-count').textContent = cameras.length;
+          renderCameras(cameras);
+          renderCapabilities(cameras);
+        } catch (e) {
+          document.getElementById('camera-count').textContent = 'N/A';
+          console.warn('EnumerateDevices failed:', e);
+        }
+      } else {
+        document.getElementById('camera-count').textContent = 'N/A';
+      }
+
+      // FPS listener
+      screen.orientation?.addEventListener('change', () => {
+        const angle = screen.orientation.angle;
+        const newOrient = angle === 90 || angle === -90 ? 'Альбомна' : 'Портретна';
+        document.getElementById('orientation').textContent = newOrient;
+      });
+    }
+
+    function getBrowserInfo(ua) {
+      if (ua.includes('SamsungBrowser')) return 'Samsung Internet';
+      if (ua.includes('Chrome') && !ua.includes('Edg')) return 'Chrome';
+      if (ua.includes('Firefox')) return 'Firefox';
+      if (ua.includes('Safari') && !ua.includes('Chrome')) return 'Safari';
+      return 'Webview';
+    }
+
+    function renderCameras(cameras) {
+      const container = document.getElementById('cameras-list');
+      if (cameras.length === 0) {
+        container.innerHTML = '<div class="loading">Камери не знайдено</div>';
+        return;
+      }
+
+      container.innerHTML = cameras.map((cam, i) => {
+        const label = cam.label || `Камера ${i + 1}`;
+        const groupId = cam.groupId || '—';
+        const facing = cam.getFacing() || 'unknown';
+        const trackConstraints = cam.getConstraints
+          ? cam.getConstraints() : {};
+
+        return `
+          <div class="camera-card">
+            <div class="camera-header">
+              <span class="camera-name">📷 ${label}</span>
+              <span class="badge ${i === 0 ? 'blue' : 'orange'}">ID: ${i}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Group ID</span>
+              <span class="info-value">${groupId}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Facing</span>
+              <span class="info-value">${facing}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Device ID</span>
+              <span class="info-value">${cam.deviceId.substring(0, 20)}…</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Kind</span>
+              <span class="info-value">${cam.kind}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCapabilities(cameras) {
+      const container = document.getElementById('capabilities-list');
+      if (cameras.length === 0) {
+        container.innerHTML = '<div class="loading">Спочатку запустіть камеру</div>';
+        return;
+      }
+
+      container.innerHTML = cameras.map((cam, i) => `
+        <div class="camera-card">
+          <div class="camera-header">
+            <span class="camera-name">📷 ${cam.label || `Камера ${i + 1}`}</span>
+          </div>
+          <div id="cap-list-${i}">
+            <div class="loading">
+              <div class="spinner"></div>
+              <span>Аналіз...</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Аналізуємо кожну камеру
+      cameras.forEach((cam, i) => {
+        analyzeCameraCapabilities(cam, i);
+      });
+    }
+
+    async function analyzeCameraCapabilities(cam, index) {
+      const container = document.getElementById(`cap-list-${index}`);
+      if (!stream) {
+        container.innerHTML = '<div class="card-value" style="color:var(--orange);text-align:center">Спочатку запустіть камеру</div>';
+        return;
+      }
+
+      const track = cam.getMediaStreamTrack?.(stream) || null;
+      if (!track) {
+        container.innerHTML = '<div class="card-value" style="color:var(--muted);text-align:center">Недоступно</div>';
+        return;
+      }
+
+      const cap = track.getCapabilities();
+      const settings = track.getSettings();
+
+      const specs = {
+        ...CAMERA_SPECS['samsung sm-s921b'],
+      };
+
+      let facing = settings.facing?.toLowerCase() || '';
+      let camType = '';
+      let camSpec = null;
+
+      if (facing.includes('back')) {
+        // Визначаємо тип задньої камери за роздільною здатністю
+        const width = settings.width || 0;
+        const height = settings.height || 0;
+        if (width > 3000) {
+          camType = 'main';
+          camSpec = specs.cameras.wide;
+        } else if (width > 1000 && width <= 3000) {
+          camType = 'tele';
+          camSpec = specs.cameras.tele1;
+        } else if (width <= 1000) {
+          camType = 'ultra';
+          camSpec = specs.cameras.ultrawide;
+        }
+      } else if (facing.includes('front')) {
+        camType = 'front';
+        camSpec = specs.cameras.front;
+      }
+
+      let html = '';
+      html += `<div class="info-row"><span class="info-label">Ширина</span><span class="info-value">${settings.width || '—'}px</span></div>`;
+      html += `<div class="info-row"><span class="info-label">Висота</span><span class="info-value">${settings.height || '—'}px</span></div>`;
+      html += `<div class="info-row"><span class="info-label">FPS</span><span class="info-value">${settings.frameRate || '—'}</span></div>`;
+      html += `<div class="info-row"><span class="info-label">Facing</span><span class="info-value">${facing || '—'}</span></div>`;
+      html += `<div class="info-row"><span class="info-label">Zoom</span><span class="info-value">${cap.zoom != null ? `${cap.zoom.min}–${cap.zoom.max}x` : '—'}</span></div>`;
+      html += `<div class="info-row"><span class="info-label">Brightness</span><span class="info-value">${cap.brightness != null ? cap.brightness.min : '—'}</span></div>`;
+      html += `<div class="info-row"><span class="info-label">Exposure</span><span class="info-value">${cap.exposureMode != null ? '✓' : '—'}</span></div>`;
+      html += `<div class="info-row"><span class="info-label">HDR</span><span class="info-value">${cap.exposureMode?.includes?.('hdr') ? '✓' : cap.exposureMode ? '✓' : '—'}</span></div>`;
+      html += `<div class="info-row"><span class="info-label">Flash</span><span class="info-value">${cap.torch ? '✓' : '✗'}</span></div>`;
+
+      if (camSpec) {
+        html += `<hr style="border-color:var(--border);margin:12px 0">`;
+        html += `<div style="text-align:center;margin-bottom:8px"><span class="badge blue">${camSpec.type}</span></div>`;
+        html += `<div class="camera-specs">
+          <div class="spec-item"><div class="spec-label">MP</div><div class="spec-value">${camSpec.mp}</div></div>
+          <div class="spec-item"><div class="spec-label">Апертура</div><div class="spec-value">${camSpec.aperture}</div></div>
+          <div class="spec-item"><div class="spec-label">Датник</div><div class="spec-value">${camSpec.sensor}</div></div>
+          <div class="spec-item"><div class="spec-label">Піксель</div><div class="spec-value">${camSpec.psize}</div></div>
+        </div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('getUserMedia не підтримується у цьому браузері!');
+        return;
+      }
+
+      // Спроба 1: задня камера з повним налаштуваннями
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: 'environment',
+            width: { ideal: 3840 },
+            height: { ideal: 2160 },
+            frameRate: { ideal: 60 },
+          },
+          audio: false,
+        });
+
+        const video = document.getElementById('preview');
+        video.srcObject = stream;
+        document.getElementById('preview-section').style.display = 'block';
+        document.getElementById('preview-overlay').style.display = 'flex';
+        document.getElementById('fps-card').style.display = 'block';
+        document.getElementById('stop-btn').style.display = 'block';
+
+        const track = stream.getVideoTracks()[0];
+        const settings = track.getSettings();
+        const cap = track.getCapabilities();
+
+        document.getElementById('overlay-resolution').textContent =
+          `${settings.width || '—'}×${settings.height || '—'}`;
+
+        // FPS лічильник
+        fpsCounter.frames = 0;
+        fpsCounter.lastTime = performance.now();
+        startTime = Date.now();
+
+        fpsCounter.interval = setInterval(() => {
+          const now = performance.now();
+          const elapsed = (now - fpsCounter.lastTime) / 1000;
+          fpsCounter.frames++;
+          const fps = Math.round(fpsCounter.frames / elapsed);
+          document.getElementById('current-fps').textContent = fps;
+          document.getElementById('frame-count').textContent = fpsCounter.frames;
+          document.getElementById('uptime').textContent =
+            Math.floor((now - startTime) / 1000) + 'с';
+          document.getElementById('overlay-fps').textContent = `FPS: ${fps}`;
+        }, 500);
+
+        // Оновити можливості
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cameras = devices.filter(d => d.kind === 'videoinput');
+        cameras.forEach((cam, i) => analyzeCameraCapabilities(cam, i));
+
+      } catch (err) {
+        console.warn('Environment camera failed:', err);
+        // Спроба 2: фронтальна камера (для тесту)
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: 'user',
+              width: { ideal: 1920 },
+              height: { ideal: 1080 },
+            },
+            audio: false,
+          });
+        } catch (err2) {
+          console.error('All camera attempts failed:', err2);
+          const permissionError = err2.name === 'NotAllowedError' || err2.name === 'PermissionDeniedError';
+          let message = `Помилка камери: ${err2.message || err.message}\n\n`;
+          if (permissionError) {
+            message += `⚠️ Дозвіл відхилено!\n\n`;\n            message += `🔒 Перевірте:\n`;
+            message += `1. Налаштування → Дозволи додатків → Samsung Internet → Камера → Дозволити\n`;
+            message += `2. Сторінка має бути HTTPS або localhost\n`;
+            message += `3. Переконайтеся, що жоден інший додаток не використовує камеру\n\n`;
+            message += `📱 Якщо використовуєте Samsung Internet:\n`;
+            message += `   • Налаштування → Сторінки → Дозволи → Камера → Дозволити\n`;
+            message += `   • Або введіть chrome://settings/content/camera для Chrome\n`;
+          } else {
+            message += `Помилка: ${err2.name}\n`;
+          }
+          alert(message);
+          return;
+        }
+      }
+    }
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      document.getElementById('preview').srcObject = null;
+      document.getElementById('preview-section').style.display = 'none';
+      document.getElementById('preview-overlay').style.display = 'none';
+      document.getElementById('fps-card').style.display = 'none';
+      document.getElementById('stop-btn').style.display = 'none';
+      if (fpsCounter.interval) clearInterval(fpsCounter.interval);
+    }
+
+    init();
+  </script>
+</body>
+</html>
