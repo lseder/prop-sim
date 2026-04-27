@@ -478,8 +478,8 @@
       const dpr = window.devicePixelRatio || 1;
       const cssW = Math.round(w * dpr);
       const cssH = Math.round(h * dpr);
-      document.getElementById('screen-res').textContent = `${cssW}×${cssH}`;
-      document.getElementById('pixel-ratio').textContent = `${dpr}x`;
+      document.getElementById('screen-res').textContent = cssW + '×' + cssH;
+      document.getElementById('pixel-ratio').textContent = dpr + 'x';
 
       // Орієнтація
       let orient = 'Портретна';
@@ -531,11 +531,9 @@
       }
 
       container.innerHTML = cameras.map((cam, i) => {
-        const label = cam.label || `Камера ${i + 1}`;
+        const label = cam.label || ('Камера ' + (i + 1));
         const groupId = cam.groupId || '—';
-        const facing = cam.getFacing() || 'unknown';
-        const trackConstraints = cam.getConstraints
-          ? cam.getConstraints() : {};
+        const facing = cam.getFacing ? cam.getFacing() : 'unknown';
 
         return `
           <div class="camera-card">
@@ -574,7 +572,7 @@
       container.innerHTML = cameras.map((cam, i) => `
         <div class="camera-card">
           <div class="camera-header">
-            <span class="camera-name">📷 ${cam.label || `Камера ${i + 1}`}</span>
+            <span class="camera-name">📷 ${cam.label || ('Камера ' + (i + 1))}</span>
           </div>
           <div id="cap-list-${i}">
             <div class="loading">
@@ -585,20 +583,19 @@
         </div>
       `).join('');
 
-      // Аналізуємо кожну камеру
       cameras.forEach((cam, i) => {
         analyzeCameraCapabilities(cam, i);
       });
     }
 
     async function analyzeCameraCapabilities(cam, index) {
-      const container = document.getElementById(`cap-list-${index}`);
+      const container = document.getElementById('cap-list-' + index);
       if (!stream) {
         container.innerHTML = '<div class="card-value" style="color:var(--orange);text-align:center">Спочатку запустіть камеру</div>';
         return;
       }
 
-      const track = cam.getMediaStreamTrack?.(stream) || null;
+      const track = cam.getMediaStreamTrack ? cam.getMediaStreamTrack(stream) : null;
       if (!track) {
         container.innerHTML = '<div class="card-value" style="color:var(--muted);text-align:center">Недоступно</div>';
         return;
@@ -607,16 +604,13 @@
       const cap = track.getCapabilities();
       const settings = track.getSettings();
 
-      const specs = {
-        ...CAMERA_SPECS['samsung sm-s921b'],
-      };
+      const specs = CAMERA_SPECS['samsung sm-s921b'] || CAMERA_SPECS['samsung sm-s921'];
 
-      let facing = settings.facing?.toLowerCase() || '';
+      let facing = settings.facing ? (settings.facing.toLowerCase()) : '';
       let camType = '';
       let camSpec = null;
 
       if (facing.includes('back')) {
-        // Визначаємо тип задньої камери за роздільною здатністю
         const width = settings.width || 0;
         const height = settings.height || 0;
         if (width > 3000) {
@@ -635,25 +629,25 @@
       }
 
       let html = '';
-      html += `<div class="info-row"><span class="info-label">Ширина</span><span class="info-value">${settings.width || '—'}px</span></div>`;
-      html += `<div class="info-row"><span class="info-label">Висота</span><span class="info-value">${settings.height || '—'}px</span></div>`;
-      html += `<div class="info-row"><span class="info-label">FPS</span><span class="info-value">${settings.frameRate || '—'}</span></div>`;
-      html += `<div class="info-row"><span class="info-label">Facing</span><span class="info-value">${facing || '—'}</span></div>`;
-      html += `<div class="info-row"><span class="info-label">Zoom</span><span class="info-value">${cap.zoom != null ? `${cap.zoom.min}–${cap.zoom.max}x` : '—'}</span></div>`;
-      html += `<div class="info-row"><span class="info-label">Brightness</span><span class="info-value">${cap.brightness != null ? cap.brightness.min : '—'}</span></div>`;
-      html += `<div class="info-row"><span class="info-label">Exposure</span><span class="info-value">${cap.exposureMode != null ? '✓' : '—'}</span></div>`;
-      html += `<div class="info-row"><span class="info-label">HDR</span><span class="info-value">${cap.exposureMode?.includes?.('hdr') ? '✓' : cap.exposureMode ? '✓' : '—'}</span></div>`;
-      html += `<div class="info-row"><span class="info-label">Flash</span><span class="info-value">${cap.torch ? '✓' : '✗'}</span></div>`;
+      html += '<div class="info-row"><span class="info-label">Ширина</span><span class="info-value">' + (settings.width || '—') + 'px</span></div>';
+      html += '<div class="info-row"><span class="info-label">Висота</span><span class="info-value">' + (settings.height || '—') + 'px</span></div>';
+      html += '<div class="info-row"><span class="info-label">FPS</span><span class="info-value">' + (settings.frameRate || '—') + '</span></div>';
+      html += '<div class="info-row"><span class="info-label">Facing</span><span class="info-value">' + (facing || '—') + '</span></div>';
+      html += '<div class="info-row"><span class="info-label">Zoom</span><span class="info-value">' + (cap.zoom != null ? cap.zoom.min + '–' + cap.zoom.max + 'x' : '—') + '</span></div>';
+      html += '<div class="info-row"><span class="info-label">Brightness</span><span class="info-value">' + (cap.brightness != null ? cap.brightness.min : '—') + '</span></div>';
+      html += '<div class="info-row"><span class="info-label">Exposure</span><span class="info-value">' + (cap.exposureMode != null ? '✓' : '—') + '</span></div>';
+      html += '<div class="info-row"><span class="info-label">HDR</span><span class="info-value">' + (cap.exposureMode ? '✓' : '—') + '</span></div>';
+      html += '<div class="info-row"><span class="info-label">Flash</span><span class="info-value">' + (cap.torch ? '✓' : '✗') + '</span></div>';
 
       if (camSpec) {
-        html += `<hr style="border-color:var(--border);margin:12px 0">`;
-        html += `<div style="text-align:center;margin-bottom:8px"><span class="badge blue">${camSpec.type}</span></div>`;
-        html += `<div class="camera-specs">
-          <div class="spec-item"><div class="spec-label">MP</div><div class="spec-value">${camSpec.mp}</div></div>
-          <div class="spec-item"><div class="spec-label">Апертура</div><div class="spec-value">${camSpec.aperture}</div></div>
-          <div class="spec-item"><div class="spec-label">Датник</div><div class="spec-value">${camSpec.sensor}</div></div>
-          <div class="spec-item"><div class="spec-label">Піксель</div><div class="spec-value">${camSpec.psize}</div></div>
-        </div>`;
+        html += '<hr style="border-color:var(--border);margin:12px 0">';
+        html += '<div style="text-align:center;margin-bottom:8px"><span class="badge blue">' + camSpec.type + '</span></div>';
+        html += '<div class="camera-specs">';
+        html += '<div class="spec-item"><div class="spec-label">MP</div><div class="spec-value">' + camSpec.mp + '</div></div>';
+        html += '<div class="spec-item"><div class="spec-label">Апертура</div><div class="spec-value">' + camSpec.aperture + '</div></div>';
+        html += '<div class="spec-item"><div class="spec-label">Датник</div><div class="spec-value">' + camSpec.sensor + '</div></div>';
+        html += '<div class="spec-item"><div class="spec-label">Піксель</div><div class="spec-value">' + camSpec.psize + '</div></div>';
+        html += '</div>';
       }
 
       container.innerHTML = html;
@@ -676,43 +670,6 @@
           },
           audio: false,
         });
-
-        const video = document.getElementById('preview');
-        video.srcObject = stream;
-        document.getElementById('preview-section').style.display = 'block';
-        document.getElementById('preview-overlay').style.display = 'flex';
-        document.getElementById('fps-card').style.display = 'block';
-        document.getElementById('stop-btn').style.display = 'block';
-
-        const track = stream.getVideoTracks()[0];
-        const settings = track.getSettings();
-        const cap = track.getCapabilities();
-
-        document.getElementById('overlay-resolution').textContent =
-          `${settings.width || '—'}×${settings.height || '—'}`;
-
-        // FPS лічильник
-        fpsCounter.frames = 0;
-        fpsCounter.lastTime = performance.now();
-        startTime = Date.now();
-
-        fpsCounter.interval = setInterval(() => {
-          const now = performance.now();
-          const elapsed = (now - fpsCounter.lastTime) / 1000;
-          fpsCounter.frames++;
-          const fps = Math.round(fpsCounter.frames / elapsed);
-          document.getElementById('current-fps').textContent = fps;
-          document.getElementById('frame-count').textContent = fpsCounter.frames;
-          document.getElementById('uptime').textContent =
-            Math.floor((now - startTime) / 1000) + 'с';
-          document.getElementById('overlay-fps').textContent = `FPS: ${fps}`;
-        }, 500);
-
-        // Оновити можливості
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const cameras = devices.filter(d => d.kind === 'videoinput');
-        cameras.forEach((cam, i) => analyzeCameraCapabilities(cam, i));
-
       } catch (err) {
         console.warn('Environment camera failed:', err);
         // Спроба 2: фронтальна камера (для тесту)
@@ -728,22 +685,60 @@
         } catch (err2) {
           console.error('All camera attempts failed:', err2);
           const permissionError = err2.name === 'NotAllowedError' || err2.name === 'PermissionDeniedError';
-          let message = `Помилка камери: ${err2.message || err.message}\n\n`;
+          let message = 'Помилка камери: ' + (err2.message || err.message);
           if (permissionError) {
-            message += `⚠️ Дозвіл відхилено!\n\n`;\n            message += `🔒 Перевірте:\n`;
-            message += `1. Налаштування → Дозволи додатків → Samsung Internet → Камера → Дозволити\n`;
-            message += `2. Сторінка має бути HTTPS або localhost\n`;
-            message += `3. Переконайтеся, що жоден інший додаток не використовує камеру\n\n`;
-            message += `📱 Якщо використовуєте Samsung Internet:\n`;
-            message += `   • Налаштування → Сторінки → Дозволи → Камера → Дозволити\n`;
-            message += `   • Або введіть chrome://settings/content/camera для Chrome\n`;
+            message = message + '\n\n' +
+              '⚠️ Дозвіл відхилено!\n\n' +
+              '🔒 Перевірте:\n' +
+              '1. Налаштування → Дозволи додатків → Samsung Internet → Камера → Дозволити\n' +
+              '2. Сторінка має бути HTTPS або localhost\n' +
+              '3. Переконайтеся, що жоден інший додаток не використовує камеру\n\n' +
+              '📱 Якщо використовуєте Samsung Internet:\n' +
+              '   • Налаштування → Сторінки → Дозволи → Камера → Дозволити\n' +
+              '   • Або введіть chrome://settings/content/camera для Chrome';
           } else {
-            message += `Помилка: ${err2.name}\n`;
+            message = message + '\nПомилка: ' + err2.name;
           }
           alert(message);
           return;
         }
       }
+
+      const video = document.getElementById('preview');
+      video.srcObject = stream;
+      document.getElementById('preview-section').style.display = 'block';
+      document.getElementById('preview-overlay').style.display = 'flex';
+      document.getElementById('fps-card').style.display = 'block';
+      document.getElementById('stop-btn').style.display = 'block';
+
+      const track = stream.getVideoTracks()[0];
+      const settings = track.getSettings();
+      const cap = track.getCapabilities();
+
+      document.getElementById('overlay-resolution').textContent =
+        (settings.width || '—') + '×' + (settings.height || '—');
+
+      // FPS лічильник
+      fpsCounter.frames = 0;
+      fpsCounter.lastTime = performance.now();
+      startTime = Date.now();
+
+      fpsCounter.interval = setInterval(() => {
+        const now = performance.now();
+        const elapsed = (now - fpsCounter.lastTime) / 1000;
+        fpsCounter.frames++;
+        const fps = Math.round(fpsCounter.frames / elapsed);
+        document.getElementById('current-fps').textContent = fps;
+        document.getElementById('frame-count').textContent = fpsCounter.frames;
+        document.getElementById('uptime').textContent =
+          Math.floor((now - startTime) / 1000) + 'с';
+        document.getElementById('overlay-fps').textContent = 'FPS: ' + fps;
+      }, 500);
+
+      // Оновити можливості
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const cameras = devices.filter(d => d.kind === 'videoinput');
+      cameras.forEach((cam, i) => analyzeCameraCapabilities(cam, i));
     }
 
     function stopCamera() {
